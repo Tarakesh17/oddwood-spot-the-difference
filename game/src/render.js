@@ -118,17 +118,19 @@ function drawTopHud(ctx, state, clock) {
   const scene = state.scene;
   const label = `SCENE ${state.sceneIndex + 1} OF 5  ·  ${scene.difficulty.toUpperCase()}`;
   ctx.save();
-  ctx.font = `800 11px ${FONTS.ui}`;
+  ctx.font = `800 15.5px ${FONTS.ui}`;
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = COLORS.gold;
-  ctx.fillText(label, HUD.scene.cx, HUD.scene.labelY - 4);
-  ctx.font = `700 29px ${FONTS.display}`;
+  ctx.shadowColor = 'rgba(0, 0, 0, 0.5)';
+  ctx.shadowBlur = 6;
+  ctx.fillText(label, HUD.scene.cx, HUD.scene.labelY - 3);
+  ctx.font = `700 30px ${FONTS.display}`;
   ctx.fillStyle = COLORS.cream;
   ctx.shadowColor = 'rgba(0, 0, 0, 0.45)';
   ctx.shadowBlur = 10;
   ctx.shadowOffsetY = 2;
-  ctx.fillText(scene.title, HUD.scene.cx, HUD.scene.titleY - 4);
+  ctx.fillText(scene.title, HUD.scene.cx, HUD.scene.titleY - 3);
   ctx.restore();
 
   drawTimerBox(ctx, state, clock);
@@ -150,22 +152,22 @@ function drawTimerBox(ctx, state, clock) {
     ctx.fillRect(r.x - 60, r.y - 40, r.width + 120, r.height + 100);
   }
   fillRoundRect(ctx, r.x, r.y, r.width, r.height, 18, linear(ctx, 0, r.y, 0, r.y + r.height, [
-    [0, low ? '#3a1a34' : '#211c4e'],
-    [1, low ? '#2a1228' : '#161338'],
-  ]), low ? withAlpha(COLORS.coral, 0.6 + pulse * 0.4) : COLORS.cardLine, low ? 2.2 : 1.5);
+    [0, low ? '#4a1634' : '#211c4e'],
+    [1, low ? '#321027' : '#161338'],
+  ]), low ? withAlpha(COLORS.coral, 0.78 + pulse * 0.22) : COLORS.cardLine, low ? 3 : 1.5);
 
-  ctx.font = `800 10.5px ${FONTS.ui}`;
+  ctx.font = `800 ${low ? 15 : 12.5}px ${FONTS.ui}`;
   ctx.textBaseline = 'middle';
   ctx.textAlign = 'left';
-  ctx.fillStyle = low ? COLORS.coral : COLORS.muted;
-  ctx.fillText(low ? 'HURRY!' : 'TIME LEFT', r.x + 16, r.y + 18);
+  ctx.fillStyle = low ? '#ff7d6a' : COLORS.muted;
+  ctx.fillText(low ? 'HURRY!' : 'TIME LEFT', r.x + 16, r.y + 19);
 
   // Big digits
   const shake = critical ? Math.sin(clock * 44) * 1.2 : 0;
   ctx.textAlign = 'center';
-  ctx.font = `800 35px ${FONTS.digits}`;
-  ctx.fillStyle = low ? (critical && pulse > 0.5 ? '#ff9a86' : COLORS.coral) : COLORS.cream;
-  ctx.fillText(formatTime(state.timeLeft), r.x + r.width / 2 + shake, r.y + 41);
+  ctx.font = `800 38px ${FONTS.digits}`;
+  ctx.fillStyle = low ? (critical && pulse > 0.5 ? '#ffb3a4' : '#ff7d6a') : COLORS.cream;
+  ctx.fillText(formatTime(state.timeLeft), r.x + r.width / 2 + shake, r.y + 43);
 
   // Time bar
   const barX = r.x + 14;
@@ -193,23 +195,26 @@ function drawRemainingBox(ctx, state, clock) {
   ]), done ? withAlpha(COLORS.mint, 0.55) : COLORS.cardLine, 1.5);
 
   ctx.textBaseline = 'middle';
-  ctx.font = `800 10.5px ${FONTS.ui}`;
+  ctx.font = `800 12px ${FONTS.ui}`;
   ctx.textAlign = 'left';
   ctx.fillStyle = COLORS.muted;
   ctx.fillText('DIFFERENCES LEFT', r.x + 16, r.y + 18);
-  ctx.textAlign = 'right';
-  ctx.fillText(`of ${state.totalDiffs}`, r.x + r.width - 16, r.y + 18);
 
-  // Big "N LEFT" so the count reads at a glance, even as a thumbnail.
+  // One big line, "5 LEFT OF 10", so both the count and the total read as a thumbnail.
   ctx.textAlign = 'left';
-  ctx.font = `800 36px ${FONTS.display}`;
+  ctx.font = `800 40px ${FONTS.display}`;
   ctx.fillStyle = done ? COLORS.mint : COLORS.cream;
   const numText = String(remaining);
-  ctx.fillText(numText, r.x + 16, r.y + 48);
-  const numW = ctx.measureText(numText).width;
-  ctx.font = `800 22px ${FONTS.ui}`;
+  const countY = r.y + 49;
+  ctx.fillText(numText, r.x + 16, countY);
+  let x = r.x + 16 + ctx.measureText(numText).width + 8;
+  ctx.font = `800 23px ${FONTS.ui}`;
   ctx.fillStyle = done ? COLORS.mint : COLORS.gold;
-  ctx.fillText('LEFT', r.x + 16 + numW + 9, r.y + 51);
+  ctx.fillText('LEFT', x, countY + 3);
+  x += ctx.measureText('LEFT').width + 9;
+  ctx.font = `800 19px ${FONTS.ui}`;
+  ctx.fillStyle = done ? COLORS.mint : COLORS.cream;
+  ctx.fillText(`OF ${state.totalDiffs}`, x, countY + 4);
   ctx.restore();
 }
 
@@ -264,7 +269,7 @@ function drawFoundMarkers(ctx, state, clock) {
     const d = state.diffs[i];
     const age = clock - state.foundAt[i];
     const pop = age < 0.45 ? easeOutBack(clamp(age / 0.45, 0, 1)) : 1;
-    const base = clamp(d.r * 0.78, 19, 33);
+    const base = clamp(d.r * 0.8, 21, 35);
     const breathe = 1 + 0.035 * Math.sin(clock * 2.6 + i * 1.3);
     const radius = base * pop * breathe;
     if (radius <= 1) continue;
@@ -272,25 +277,25 @@ function drawFoundMarkers(ctx, state, clock) {
     ctx.save();
     ctx.globalAlpha = clamp(age / 0.12, 0, 1);
     // translucent mint wash inside the ring
-    ctx.fillStyle = withAlpha(COLORS.mint, 0.14);
+    ctx.fillStyle = withAlpha(COLORS.mint, 0.16);
     ctx.beginPath();
     ctx.arc(d.x, d.y, radius, 0, TAU);
     ctx.fill();
-    // dark under-stroke then mint ring
-    ctx.strokeStyle = 'rgba(10, 9, 30, 0.66)';
-    ctx.lineWidth = 10;
+    // dark under-stroke, bright mint ring, cream inner rim: reads on warm and cool art
+    ctx.strokeStyle = 'rgba(8, 6, 24, 0.82)';
+    ctx.lineWidth = 13;
     ctx.beginPath();
     ctx.arc(d.x, d.y, radius, 0, TAU);
     ctx.stroke();
     ctx.strokeStyle = COLORS.mint;
-    ctx.lineWidth = 5.2;
+    ctx.lineWidth = 6.4;
     ctx.beginPath();
     ctx.arc(d.x, d.y, radius, 0, TAU);
     ctx.stroke();
-    ctx.strokeStyle = withAlpha(COLORS.cream, 0.85);
-    ctx.lineWidth = 1.6;
+    ctx.strokeStyle = withAlpha(COLORS.cream, 0.92);
+    ctx.lineWidth = 2.1;
     ctx.beginPath();
-    ctx.arc(d.x, d.y, Math.max(4, radius - 6), 0, TAU);
+    ctx.arc(d.x, d.y, Math.max(4, radius - 7.4), 0, TAU);
     ctx.stroke();
     ctx.restore();
 
@@ -310,15 +315,15 @@ function drawFoundMarkers(ctx, state, clock) {
     // Check badge sitting on the upper-right of the ring
     const bx = d.x + radius * 0.82;
     const by = d.y - radius * 0.78;
-    const br = 11.6 * clamp(pop, 0.4, 1.15);
+    const br = 13.3 * clamp(pop, 0.4, 1.15);
     ctx.save();
-    circle(ctx, bx + 1, by + 2, br + 1.5, 'rgba(10, 9, 30, 0.5)');
+    circle(ctx, bx + 1.5, by + 2.5, br + 2, 'rgba(8, 6, 24, 0.64)');
     circle(ctx, bx, by, br, radial(ctx, bx - br * 0.35, by - br * 0.4, 1, bx, by, br * 1.15, [
-      [0, '#fff0b8'],
+      [0, '#fff3c4'],
       [0.5, COLORS.gold],
       [1, COLORS.goldDeep],
-    ]), '#6e3a12', 1.8);
-    drawCheck(ctx, bx, by, br * 0.46, '#2a1a34', 2.6);
+    ]), '#5a2a0c', 2.2);
+    drawCheck(ctx, bx, by, br * 0.48, '#241624', 3);
     ctx.restore();
   }
 }
@@ -332,46 +337,46 @@ function drawHintRing(ctx, state, clock) {
   const alpha = clamp(age / 0.18, 0, 1) * clamp(remain / 0.45, 0, 1);
   if (alpha <= 0) return;
   const wave = 0.5 + 0.5 * Math.sin(clock * 7.5);
-  const radius = d.r + 10 + wave * 5;
+  const radius = d.r + 14 + wave * 6;
 
   ctx.save();
   ctx.globalAlpha = alpha;
   // soft golden spotlight
-  const g = ctx.createRadialGradient(d.x, d.y, radius * 0.2, d.x, d.y, radius + 30);
-  g.addColorStop(0, withAlpha(COLORS.gold, 0.24 + wave * 0.1));
-  g.addColorStop(0.7, withAlpha(COLORS.gold, 0.08));
+  const g = ctx.createRadialGradient(d.x, d.y, radius * 0.2, d.x, d.y, radius + 36);
+  g.addColorStop(0, withAlpha(COLORS.gold, 0.3 + wave * 0.1));
+  g.addColorStop(0.7, withAlpha(COLORS.gold, 0.11));
   g.addColorStop(1, withAlpha(COLORS.gold, 0));
   ctx.fillStyle = g;
   ctx.beginPath();
-  ctx.arc(d.x, d.y, radius + 30, 0, TAU);
+  ctx.arc(d.x, d.y, radius + 36, 0, TAU);
   ctx.fill();
 
   // marching dashed ring with a dark backing for contrast
-  ctx.setLineDash([15, 10]);
-  ctx.lineDashOffset = -clock * 38;
+  ctx.setLineDash([17, 11]);
+  ctx.lineDashOffset = -clock * 40;
   ctx.lineCap = 'round';
-  ctx.strokeStyle = 'rgba(10, 9, 30, 0.6)';
-  ctx.lineWidth = 10;
+  ctx.strokeStyle = 'rgba(8, 6, 24, 0.72)';
+  ctx.lineWidth = 14;
   ctx.beginPath();
   ctx.arc(d.x, d.y, radius, 0, TAU);
   ctx.stroke();
   ctx.strokeStyle = COLORS.gold;
-  ctx.lineWidth = 5.2;
+  ctx.lineWidth = 6.6;
   ctx.beginPath();
   ctx.arc(d.x, d.y, radius, 0, TAU);
   ctx.stroke();
   ctx.setLineDash([]);
 
   // inner steady ring
-  ctx.strokeStyle = withAlpha(COLORS.cream, 0.75);
-  ctx.lineWidth = 1.8;
+  ctx.strokeStyle = withAlpha(COLORS.cream, 0.9);
+  ctx.lineWidth = 2.2;
   ctx.beginPath();
   ctx.arc(d.x, d.y, Math.max(6, radius - 9), 0, TAU);
   ctx.stroke();
 
   // twinkle at the upper right
   const tw = 0.75 + 0.25 * Math.sin(clock * 9);
-  sparkle(ctx, d.x + radius * 0.74, d.y - radius * 0.74, 8 * tw, COLORS.cream, 0.95, clock * 0.8);
+  sparkle(ctx, d.x + radius * 0.74, d.y - radius * 0.74, 10 * tw, COLORS.cream, 0.95, clock * 0.8);
   ctx.restore();
 }
 

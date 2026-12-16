@@ -9,10 +9,6 @@
   },
   {
     "name": "3-sunken-library-hurry.jpg",
-    "query": "?shot=play&scene=4&found=2,3,6,8,10&time=8.4&combo=5&prior=8420&hint=1&hints=0&fresh=1.15"
-  },
-  {
-    "name": "4-oddwood-title.jpg",
-    "query": "?shot=title&card=2&best=9860&hover=640,531"
+    "query": "?shot=play&scene=4&found=2,3,6,8,10&time=8.4&combo=5&hints=0&prior=8420&fresh=1.15"
   }
 ]

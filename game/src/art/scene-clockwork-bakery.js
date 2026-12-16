@@ -52,8 +52,8 @@ export const clockworkBakery = {
     paintCounter(ctx);
     paintCounterItems(ctx, alt, t);
     paintCounterFront(ctx, alt, t);
-    drawGrain(ctx, 0, 0, 606, 548, 0.045);
-    drawVignette(ctx, 0, 0, 606, 548, '#3a1a12', 0.24);
+    drawGrain(ctx, 0, 0, 606, 548, 0.06);
+    drawVignette(ctx, 0, 0, 606, 548, '#2e140e', 0.32);
   },
 };
 
