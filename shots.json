@@ -1,0 +1,18 @@
+[
+  {
+    "name": "1-cover.jpg",
+    "query": "?shot=play&scene=2&found=4,1,0,6,8&time=64&combo=4&prior=2380"
+  },
+  {
+    "name": "2-lantern-ferry-hint.jpg",
+    "query": "?shot=play&scene=0&found=0,2,4,5&time=70&combo=2&hint=1&hints=2&prior=1120"
+  },
+  {
+    "name": "3-sunken-library-hurry.jpg",
+    "query": "?shot=play&scene=4&found=2,3,6,8,10&time=8.4&combo=5&prior=8420&hint=1&hints=0"
+  },
+  {
+    "name": "4-oddwood-title.jpg",
+    "query": "?shot=title&card=2&best=9860&hover=640,531"
+  }
+]
