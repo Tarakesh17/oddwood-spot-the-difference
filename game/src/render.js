@@ -185,46 +185,31 @@ function drawTimerBox(ctx, state, clock) {
 function drawRemainingBox(ctx, state, clock) {
   const r = HUD.remaining;
   const remaining = state.totalDiffs - state.foundCount;
+  const done = remaining === 0;
   ctx.save();
   fillRoundRect(ctx, r.x, r.y, r.width, r.height, 18, linear(ctx, 0, r.y, 0, r.y + r.height, [
     [0, '#211c4e'],
     [1, '#161338'],
-  ]), COLORS.cardLine, 1.5);
+  ]), done ? withAlpha(COLORS.mint, 0.55) : COLORS.cardLine, 1.5);
 
-  ctx.font = `800 10.5px ${FONTS.ui}`;
   ctx.textBaseline = 'middle';
+  ctx.font = `800 10.5px ${FONTS.ui}`;
   ctx.textAlign = 'left';
   ctx.fillStyle = COLORS.muted;
   ctx.fillText('DIFFERENCES LEFT', r.x + 16, r.y + 18);
+  ctx.textAlign = 'right';
+  ctx.fillText(`of ${state.totalDiffs}`, r.x + r.width - 16, r.y + 18);
 
-  const numColor = remaining === 0 ? COLORS.mint : COLORS.cream;
-  ctx.font = `800 34px ${FONTS.display}`;
-  ctx.fillStyle = numColor;
-  ctx.fillText(String(remaining), r.x + 16, r.y + 47);
-  const numW = ctx.measureText(String(remaining)).width;
-  ctx.font = `600 13px ${FONTS.ui}`;
-  ctx.fillStyle = COLORS.muted;
-  ctx.fillText(`of ${state.totalDiffs}`, r.x + 24 + numW, r.y + 51);
-
-  // Pips on the right: one little lantern-light per difference
-  const n = state.totalDiffs;
-  const pipW = n > 10 ? 8 : 9;
-  const gap = n > 10 ? 4 : 5;
-  const totalW = n * pipW + (n - 1) * gap;
-  const startX = r.x + r.width - 16 - totalW;
-  const cy = r.y + 46;
-  for (let i = 0; i < n; i++) {
-    const px = startX + i * (pipW + gap);
-    const found = state.found[i];
-    if (found) {
-      const age = clock - state.foundAt[i];
-      const pop = age < 0.42 ? easeOutBack(clamp(age / 0.42, 0, 1)) : 1;
-      const s = pipW * (0.9 + 0.22 * pop);
-      fillRoundRect(ctx, px + pipW / 2 - s / 2, cy - s / 2, s, s, 2.5, COLORS.gold);
-    } else {
-      fillRoundRect(ctx, px, cy - pipW / 2, pipW, pipW, 2.5, withAlpha(COLORS.cream, 0.07), withAlpha(COLORS.cream, 0.42), 1.3);
-    }
-  }
+  // Big "N LEFT" so the count reads at a glance, even as a thumbnail.
+  ctx.textAlign = 'left';
+  ctx.font = `800 36px ${FONTS.display}`;
+  ctx.fillStyle = done ? COLORS.mint : COLORS.cream;
+  const numText = String(remaining);
+  ctx.fillText(numText, r.x + 16, r.y + 48);
+  const numW = ctx.measureText(numText).width;
+  ctx.font = `800 22px ${FONTS.ui}`;
+  ctx.fillStyle = done ? COLORS.mint : COLORS.gold;
+  ctx.fillText('LEFT', r.x + 16 + numW + 9, r.y + 51);
   ctx.restore();
 }
 
@@ -292,13 +277,13 @@ function drawFoundMarkers(ctx, state, clock) {
     ctx.arc(d.x, d.y, radius, 0, TAU);
     ctx.fill();
     // dark under-stroke then mint ring
-    ctx.strokeStyle = 'rgba(10, 9, 30, 0.62)';
-    ctx.lineWidth = 9;
+    ctx.strokeStyle = 'rgba(10, 9, 30, 0.66)';
+    ctx.lineWidth = 10;
     ctx.beginPath();
     ctx.arc(d.x, d.y, radius, 0, TAU);
     ctx.stroke();
     ctx.strokeStyle = COLORS.mint;
-    ctx.lineWidth = 4.4;
+    ctx.lineWidth = 5.2;
     ctx.beginPath();
     ctx.arc(d.x, d.y, radius, 0, TAU);
     ctx.stroke();
@@ -325,7 +310,7 @@ function drawFoundMarkers(ctx, state, clock) {
     // Check badge sitting on the upper-right of the ring
     const bx = d.x + radius * 0.82;
     const by = d.y - radius * 0.78;
-    const br = 10.5 * clamp(pop, 0.4, 1.15);
+    const br = 11.6 * clamp(pop, 0.4, 1.15);
     ctx.save();
     circle(ctx, bx + 1, by + 2, br + 1.5, 'rgba(10, 9, 30, 0.5)');
     circle(ctx, bx, by, br, radial(ctx, bx - br * 0.35, by - br * 0.4, 1, bx, by, br * 1.15, [
@@ -333,7 +318,7 @@ function drawFoundMarkers(ctx, state, clock) {
       [0.5, COLORS.gold],
       [1, COLORS.goldDeep],
     ]), '#6e3a12', 1.8);
-    drawCheck(ctx, bx, by, br * 0.46, '#2a1a34', 2.4);
+    drawCheck(ctx, bx, by, br * 0.46, '#2a1a34', 2.6);
     ctx.restore();
   }
 }

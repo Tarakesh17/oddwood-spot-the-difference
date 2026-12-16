@@ -10,7 +10,7 @@ export const TUNING = {
   hintTimeCost: 8,
   hintDuration: 3.6,
   hintMinTime: 1,
-  hitGrace: 8,
+  hitGrace: 12,
   clearTimeBonusPerSecond: 5,
   clearHintBonus: 40,
   lowTime: 15,

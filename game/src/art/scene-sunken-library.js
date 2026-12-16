@@ -35,9 +35,9 @@ export const sunkenLibrary = {
   timeLimit: 90,
   seed: 71,
   diffs: [
-    { id: 'jelly-missing', x: 188, y: 134, r: 28 },
+    { id: 'jelly-missing', x: 188, y: 134, r: 32 },
     { id: 'keystone-star', x: 300, y: 76, r: 26 },
-    { id: 'jelly-color', x: 536, y: 86, r: 32 },
+    { id: 'jelly-color', x: 536, y: 90, r: 44 },
     { id: 'turtle-flip', x: 146, y: 196, r: 36 },
     { id: 'puffer-spikes', x: 196, y: 238, r: 28 },
     { id: 'book-gone-left', x: 64, y: 326, r: 26 },

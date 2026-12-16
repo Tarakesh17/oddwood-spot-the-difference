@@ -15,7 +15,7 @@ Find every difference between the two lantern-lit pictures before the clock runs
 - **Five scenes, rising difficulty** — Lantern Ferry (8 spots, 110s), Moonlit Greenhouse (9, 105s), Clockwork Bakery (10, 100s), Starfall Observatory (11, 95s), The Sunken Library (12, 90s).
 - **Combo scoring** — chain finds within four seconds to climb from ×1.00 to ×2.00. Each find is worth 100 × the combo multiplier.
 - **Hints with a price** — three per scene; each circles a missing difference and costs 8 seconds.
-- **Time pressure** — wrong clicks cost 3 seconds; in the last 12 seconds the timer turns coral and ticks.
+- **Time pressure** — wrong clicks cost 3 seconds; in the last 15 seconds the timer turns coral and reads HURRY!, pulsing and shaking through the final 10.
 - **Clear bonuses** — floor(seconds left) × 5, plus 40 for every unused hint.
 - **Ranks** — from Curious Wanderer to Oddwood Legend, with your best run saved locally.
 

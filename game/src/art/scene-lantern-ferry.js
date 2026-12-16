@@ -169,7 +169,7 @@ function paintHills(ctx, alt, t) {
 
   // Three gulls; the middle one is missing on the right.
   drawBird(ctx, 380, 150, 12, '#221540', t * 2.2);
-  if (!alt('bird-missing')) drawBird(ctx, 416, 128, 10, '#221540', t * 2.2 + 1.1);
+  if (!alt('bird-missing')) drawBird(ctx, 416, 128, 12.5, '#221540', t * 2.2 + 1.1);
   drawBird(ctx, 452, 160, 9, '#221540', t * 2.2 + 2.4);
 }
 
@@ -255,7 +255,6 @@ function paintFerry(ctx, alt, t) {
   glowEllipse(ctx, 258, 434, 24, 34, '#ffb454', 0.24);
   glowEllipse(ctx, 310, 436, 22, 32, '#ffd166', 0.22);
   glowEllipse(ctx, 358, 434, 22, 30, '#ff8f6b', 0.2);
-  glowEllipse(ctx, 334, 440, 16, 26, '#ffd166', alt('lantern-extra') ? 0.2 : 0);
 
   ctx.save();
   ctx.translate(0, bob);

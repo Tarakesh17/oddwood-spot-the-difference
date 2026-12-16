@@ -34,8 +34,8 @@ export const starfallObservatory = {
   seed: 53,
   diffs: [
     { id: 'moon-star', x: 102, y: 86, r: 36 },
-    { id: 'shooting-star', x: 472, y: 108, r: 36 },
-    { id: 'constellation-extra', x: 382, y: 158, r: 28 },
+    { id: 'shooting-star', x: 472, y: 108, r: 40 },
+    { id: 'constellation-extra', x: 382, y: 158, r: 34 },
     { id: 'planet-ring', x: 556, y: 84, r: 30 },
     { id: 'dome-emblem', x: 126, y: 334, r: 26 },
     { id: 'telescope-lens', x: 210, y: 286, r: 28 },

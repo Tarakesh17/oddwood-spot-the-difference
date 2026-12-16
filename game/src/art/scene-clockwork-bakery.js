@@ -256,7 +256,7 @@ function drawGauge(ctx, alt) {
   }
   // Needle: up-left on the left, up-right on the right.
   const angle = alt('gauge-needle') ? -0.85 : -2.25;
-  line(ctx, cx, cy, cx + Math.cos(angle) * 12, cy + Math.sin(angle) * 12, '#d8453a', 2.6);
+  line(ctx, cx - Math.cos(angle) * 3.5, cy - Math.sin(angle) * 3.5, cx + Math.cos(angle) * 14, cy + Math.sin(angle) * 14, '#d8453a', 3.8);
   circle(ctx, cx, cy, 3.2, '#7a4a1c');
   circle(ctx, cx, cy, 1.3, '#ffc94d');
 }
